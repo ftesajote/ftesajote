@@ -1157,7 +1157,15 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 // ============ EDIT PANEL ============
+// Paneli shfaqet VETËM nëse URL ka ?dev=true  (p.sh. site.com/?dev=true)
+// Klienti sheh URL-në normale dhe nuk sheh asgjë
+const isDev = new URLSearchParams(window.location.search).get('dev') === 'true';
+if (!isDev) {
+  document.getElementById('editBtn').style.display = 'none';
+}
+
 function togglePanel() {
+  if (!isDev) return;
   const panel = document.getElementById('editPanel');
   panel.classList.toggle('open');
   const btn = document.getElementById('editBtn');
